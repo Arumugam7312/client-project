@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap');
+
+:root {
+  --font-outfit: 'Outfit', sans-serif;
+  --font-playfair: 'Playfair Display', serif;
+  --brand-primary: #5046e5;
+  --brand-light: #f0f0ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-outfit);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-brand-700 transition-all duration-200 active:scale-95 inline-flex items-center gap-2;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-brand-600 text-brand-600 px-6 py-3 rounded-full font-semibold hover:bg-brand-50 transition-all duration-200 active:scale-95 inline-flex items-center gap-2;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden;
+  }
+
+  .badge {
+    @apply text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider;
+  }
+
+  .badge-new {
+    @apply badge bg-blue-100 text-blue-700;
+  }
+
+  .badge-best {
+    @apply badge bg-orange-100 text-orange-700;
+  }
+
+  .badge-limited {
+    @apply badge bg-purple-100 text-purple-700;
+  }
+
+  .badge-vintage {
+    @apply badge bg-amber-100 text-amber-700;
+  }
+
+  .input-field {
+    @apply w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold text-gray-900;
+  }
+
+  .nav-link {
+    @apply text-gray-600 hover:text-brand-600 font-medium transition-colors text-sm;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7c7c7;
+  border-radius: 3px;
+}
+
+/* Hero gradient */
+.hero-gradient {
+  background: linear-gradient(135deg, #f0f0ff 0%, #e8e8ff 30%, #f8f4ff 60%, #fff0fa 100%);
+}
+
+/* Product card hover */
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(80, 70, 229, 0.12);
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Status badges */
+.status-pending { @apply bg-yellow-100 text-yellow-800; }
+.status-processing { @apply bg-blue-100 text-blue-800; }
+.status-shipped { @apply bg-indigo-100 text-indigo-800; }
+.status-delivered { @apply bg-green-100 text-green-800; }
+
+/* Admin sidebar active */
+.sidebar-active {
+  @apply bg-brand-600 text-white;
+}
